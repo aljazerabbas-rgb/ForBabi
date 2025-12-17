@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unsent Letter</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif; /* Vintage serif font */
+            background-color: #f5f5dc; /* Beige parchment-like background */
+            color: #5a4a42; /* Muted brown text */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+        }
+        .container {
+            max-width: 800px;
+            background-color: #faf0e6; /* Antique white background for container */
+            border-radius: 0; /* Remove rounded corners for vintage feel */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Deeper shadow for aged look */
+            padding: 40px;
+            margin: 20px;
+            border: 3px solid #8b7355; /* Brown border like old paper */
+            position: relative;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+        }
+        h1 {
+            text-align: center;
+            color: #8b4513; /* Saddle brown for title */
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        .letter {
+            line-height: 1.8;
+            font-size: 1.1em;
+            text-align: justify;
+            margin-bottom: 30px;
+            font-style: italic; /* Slight italic for vintage feel */
+        }
+        .song-section {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .play-button {
+            background-color: #8b4513; /* Vintage brown */
+            color: #faf0e6;
+            border: 2px solid #5a4a42;
+            border-radius: 0; /* No rounded corners */
+            padding: 10px 15px;
+            font-family: 'Georgia', serif;
+            font-size: 1em;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s;
+            margin-bottom: 5px;
+        }
+        .play-button:hover {
+            background-color: #5a4a42;
+        }
+        iframe {
+            border: none;
+            width: 150px;
+            height: 150px;
+            display: none; /* Hidden initially */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .decorative {
+            text-align: center;
+            font-size: 2em;
+            margin: 20px 0;
+            color: #8b4513;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Unsent Letter</h1>
+        <div class="decorative">To my dearest Best Friend, safe place, and soulmate.</div>
+        <div class="letter">
+            <p>I didn’t plan on you. I wasn’t searching, and I wasn’t ready. It started with something so small, so simple—but somehow, you found your way to me anyway. You knocked on a door I didn’t even realize I had closed, and I stood there scared, unsure, knowing that opening it meant risking everything I had worked so hard to protect.</p>
+
+            <p>I thought you would be a storm. I thought you’d come in loud and destructive, like everything else before you. But you weren’t. You were warmth. You were calm. You were light slipping through the cracks I thought were permanent. You didn’t break me—you softened me. You quieted parts of me that had been screaming for so long.</p>
+
+            <p>Somewhere between late conversations, shared silence, and the way you exist so naturally in my life, you became my safe place. The place I run to when the world feels too heavy, when I don’t recognize myself anymore. With you, I don’t have to explain my pain or pretend I’m okay. You see me—fully, honestly—and you stay.</p>
+
+            <p>You became my best friend without effort and my soulmate without warning. Loving you doesn’t feel like chasing or proving or surviving—it feels like finally exhaling. It feels like home. And even if this letter never reaches you, I need you to know that meeting you changed me in ways I don’t have words for.</p>
+
+            <p>Even when you get upset, even when you throw a fit, I don’t love you less. I love you harder. It makes me want to understand you deeper, to learn you, to love you in the way you deserve. I may not be your first, but I promise to be the one who treats you with patience, respect, and sincerity—because you showed me what that looks like without ever asking for anything in return.</p>
+
+            <p>We haven’t known each other for long, but time feels irrelevant with you. You showed me that love isn’t measured in years or months—it’s measured in effort, consistency, and choosing someone every single day. And I choose you. Even on the hard days. Especially on the hard days.</p>
+
+            <p>Sometimes I catch myself scared of how deeply you matter to me. Scared of how easily you became part of my days, my thoughts, my prayers. You feel like something I didn’t ask for but desperately needed. And that scares me—not because of you, but because of how much of myself I’ve given without realizing it. You hold pieces of me I didn’t trust anyone with before, and somehow, that feels terrifying and safe at the same time.</p>
+
+            <p>And if loving you means learning, unlearning, and growing—even when it hurts—then I’m willing. I don’t promise perfection, but I promise effort. I promise honesty on days when it’s easier to stay silent, patience when emotions run high, and loyalty even when things aren’t easy. I want to grow with you, not past you. I want to choose you in the quiet moments, in the chaos, and in everything in between.</p>
+        </div>
+    </div>
+
+    <div class="song-section">
+        <button class="play-button" onclick="toggleMusic()">Play Music</button>
+        <iframe id="spotifyPlayer" src="https://open.spotify.com/embed/track/3W4U7TEgILGpq0EmquurtH?autoplay=1" frameborder="23" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+
+    <script>
+        function toggleMusic() {
+            const player = document.getElementById('spotifyPlayer');
+            if (player.style.display === 'none' || player.style.display === '') {
+                player.style.display = 'block';
+            } else {
+                player.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
